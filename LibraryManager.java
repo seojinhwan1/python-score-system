@@ -7,7 +7,7 @@ public class LibraryManager {
     // 취약점 1: 데이터베이스 접속 비밀번호가 소스코드에 그대로 노출됨 (하드코딩 취약점)
     private static final String DB_URL = "jdbc:mysql://localhost:3306/library";
     private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "secret_password_1234"; 
+    private static final String DB_PASSWORD = System.getenv("DB_PASSWORD");
 
     public void searchBook(String title) {
         try {
