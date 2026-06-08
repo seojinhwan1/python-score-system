@@ -14,9 +14,10 @@ public class LibraryManager {
             Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
             Statement stmt = conn.createStatement();
             
-            // 취약점 2: 사용자가 입력한 title을 그대로 SQL문에 더함 (SQL Injection 취약점)
-            String query = "SELECT * FROM books WHERE title = '" + title + "'";
-            ResultSet rs = stmt.executeQuery(query);
+            String query = "SELECT * FROM books WHERE title = ?";
+            java.sql.PreparedStatement pstmt = conn.prepareStatement(query);
+            pstmt.setString(1, title);
+            ResultSet rs = pstmt.executeQuery();
             
             while (rs.next()) {
                 System.out.println("도서명: " + rs.getString("title") + ", 저자: " + rs.getString("author"));
